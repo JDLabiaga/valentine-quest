@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Decryption Complete</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+      /* Additional finale animations */
+      @keyframes pulseHeart {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+      }
+      
+      @keyframes sparkle {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.5; }
+      }
+      
+      .heart-pulse {
+        animation: pulseHeart 2s infinite;
+        display: inline-block;
+      }
+      
+      .celebrate {
+        animation: sparkle 1.5s infinite;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Floating hearts background -->
+    <div class="hearts-bg" id="heartsBg"></div>
+    
+    <!-- Celebration confetti -->
+    <div class="celebration" id="celebration"></div>
+    
+    <main class="card finale">
+      <div class="heart-pulse" style="font-size: 3rem; margin-bottom: 16px;">🎉</div>
+      <h1>DECRYPTION COMPLETE</h1>
+      <p class="celebrate">Identity Confirmed. I love you too, more than anything.</p>
+      <img src="{{ image_url }}" alt="Valentine Image" class="hero">
+
+      <div class="final-text">
+        <p>My Love,</p>
+        <p>Every question you answered was a journey through our beautiful story together. You mean everything to me, and I'm so grateful to have you in my life. You are my home, my happy place, and my greatest adventure. I love you more than words could ever express, and I can't wait to create more memories with you.</p>
+        <p>Forever yours,</p>
+        <p class="location">❤️</p>
+      </div>
+
+      <a href="/" class="btn">Play Again</a>
+    </main>
+
+    <script>
+      // Floating hearts animation
+      const heartsContainer = document.getElementById('heartsBg');
+      const hearts = ['❤️', '💕', '💗', '💖', '💓', '💘', '💝'];
+      
+      function createHeart() {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+        heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+        heartsContainer.appendChild(heart);
+        
+        setTimeout(() => {
+          heart.remove();
+        }, 20000);
+      }
+      
+      // Create hearts periodically
+      setInterval(createHeart, 1500);
+      
+      // Create initial hearts
+      for (let i = 0; i < 10; i++) {
+        setTimeout(createHeart, i * 300);
+      }
+      
+      // Confetti celebration
+      const celebration = document.getElementById('celebration');
+      const colors = ['#e91e63', '#f48fb1', '#ffeb3b', '#4caf50', '#2196f3', '#ff9800'];
+      const confettiCount = 100;
+      
+      for (let i = 0; i < confettiCount; i++) {
+        setTimeout(() => {
+          const confetti = document.createElement('div');
+          confetti.className = 'confetti';
+          confetti.style.left = Math.random() * 100 + '%';
+          confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+          confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+          confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+          celebration.appendChild(confetti);
+          
+          setTimeout(() => confetti.remove(), 5000);
+        }, i * 30);
+      }
+    </script>
+  </body>
+</html>
