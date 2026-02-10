@@ -1,15 +1,3 @@
 {
-  "buildCommand": "pip install -r requirements.txt",
-  "devCommand": "python app.py",
-  "installCommand": "pip install -r requirements.txt",
-  "routes": [
-    {
-      "src": "/static/(.*)",
-      "dest": "/static/$1"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "/wsgi.py"
-    }
-  ]
+  "framework": "flask"
 }

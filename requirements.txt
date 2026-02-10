@@ -1,2 +1,2 @@
-Flask
-vercel-python-wsgi
+Flask==3.1.2
+gunicorn==21.2.0
